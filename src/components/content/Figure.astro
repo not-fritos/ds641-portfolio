@@ -9,6 +9,71 @@ const { src, alt, caption } = Astro.props;
 ---
 
 <figure class="ag-figure">
-  <img class="ag-figure__img" src={src} alt={alt} loading="lazy" decoding="async" />
+  <button class="ag-figure__trigger" type="button" aria-label={`Open image: ${alt}`}>
+    <img class="ag-figure__img" src={src} alt={alt} loading="lazy" decoding="async" />
+  </button>
   <figcaption class="ag-figure__caption">{caption ?? '\u00a0'}</figcaption>
+  <dialog class="ag-lightbox" aria-label={alt}>
+    <div class="ag-lightbox__bar">
+      <span class="ag-lightbox__title">{alt}</span>
+      <div class="ag-lightbox__controls">
+        <button type="button" class="ag-lightbox__btn" data-zoom="out" aria-label="Zoom out">-</button>
+        <button type="button" class="ag-lightbox__btn" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" class="ag-lightbox__btn" data-close aria-label="Close">close</button>
+      </div>
+    </div>
+    <div class="ag-lightbox__stage">
+      <img class="ag-lightbox__img" src={src} alt="" />
+    </div>
+  </dialog>
 </figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ag-figure').forEach((figure) => {
+    const trigger = figure.querySelector<HTMLButtonElement>('.ag-figure__trigger');
+    const dialog = figure.querySelector<HTMLDialogElement>('.ag-lightbox');
+    const stage = figure.querySelector<HTMLElement>('.ag-lightbox__stage');
+    const img = figure.querySelector<HTMLImageElement>('.ag-lightbox__img');
+    const close = figure.querySelector<HTMLButtonElement>('[data-close]');
+    const zoomIn = figure.querySelector<HTMLButtonElement>('[data-zoom="in"]');
+    const zoomOut = figure.querySelector<HTMLButtonElement>('[data-zoom="out"]');
+    if (!trigger || !dialog || !stage || !img) return;
+
+    let zoom = 1;
+
+    const apply = () => {
+      if (zoom === 1) {
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '100%';
+        img.style.width = 'auto';
+        img.style.height = 'auto';
+      } else {
+        img.style.maxWidth = 'none';
+        img.style.maxHeight = 'none';
+        img.style.width = `${img.naturalWidth * zoom}px`;
+        img.style.height = 'auto';
+      }
+    };
+
+    const open = () => {
+      zoom = 1;
+      apply();
+      dialog.showModal();
+    };
+
+    trigger.addEventListener('click', open);
+    close?.addEventListener('click', () => dialog.close());
+    zoomIn?.addEventListener('click', () => {
+      zoom = Math.min(5, +(zoom + 0.25).toFixed(2));
+      apply();
+    });
+    zoomOut?.addEventListener('click', () => {
+      zoom = Math.max(0.25, +(zoom - 0.25).toFixed(2));
+      apply();
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === stage) dialog.close();
+    });
+  });
+</script>
