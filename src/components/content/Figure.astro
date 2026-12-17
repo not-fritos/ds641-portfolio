@@ -6,13 +6,14 @@ interface Props {
 }
 
 const { src, alt, caption } = Astro.props;
+const captionText = caption ?? alt;
 ---
 
 <figure class="ag-figure">
   <button class="ag-figure__trigger" type="button" aria-label={`Open image: ${alt}`}>
     <img class="ag-figure__img" src={src} alt={alt} loading="lazy" decoding="async" />
   </button>
-  <figcaption class="ag-figure__caption">{caption ?? '\u00a0'}</figcaption>
+  <figcaption class="ag-figure__caption">{captionText}</figcaption>
   <dialog class="ag-lightbox" aria-label={alt}>
     <div class="ag-lightbox__bar">
       <span class="ag-lightbox__title">{alt}</span>
