@@ -1,4 +1,6 @@
 ---
+import { withBase } from '@lib/paths';
+
 interface Props {
   src: string;
   alt: string;
@@ -7,11 +9,12 @@ interface Props {
 
 const { src, alt, caption } = Astro.props;
 const captionText = caption ?? alt;
+const imageSrc = withBase(src);
 ---
 
 <figure class="ag-figure">
   <button class="ag-figure__trigger" type="button" aria-label={`Open image: ${alt}`}>
-    <img class="ag-figure__img" src={src} alt={alt} loading="lazy" decoding="async" />
+    <img class="ag-figure__img" src={imageSrc} alt={alt} loading="lazy" decoding="async" />
   </button>
   <figcaption class="ag-figure__caption">{captionText}</figcaption>
   <dialog class="ag-lightbox" aria-label={alt}>
@@ -24,7 +27,7 @@ const captionText = caption ?? alt;
       </div>
     </div>
     <div class="ag-lightbox__stage">
-      <img class="ag-lightbox__img" src={src} alt="" />
+      <img class="ag-lightbox__img" src={imageSrc} alt="" />
     </div>
   </dialog>
 </figure>

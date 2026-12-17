@@ -1,4 +1,6 @@
 ---
+import { withBase } from '@lib/paths';
+
 interface Props {
   src: string;
   title: string;
@@ -7,12 +9,13 @@ interface Props {
 }
 
 const { src, title, caption, aspect = '4 / 3' } = Astro.props;
+const embedSrc = withBase(src);
 ---
 
 <figure class="ag-figure">
   <iframe
     class="ag-figure__embed"
-    src={src}
+    src={embedSrc}
     title={title}
     loading="lazy"
     style={`aspect-ratio: ${aspect};`}

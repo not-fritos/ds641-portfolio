@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { withBase } from '@lib/paths';
 
 export type Doc = CollectionEntry<'docs'>;
 export type DocKind = Doc['data']['kind'];
@@ -17,7 +18,7 @@ export async function getDocs(): Promise<Doc[]> {
 }
 
 export function docHref(doc: Doc): string {
-  return `/docs/${doc.id}`;
+  return withBase(`/docs/${doc.id}`);
 }
 
 /** Reading time at 180 words a minute, counting the prose of the raw MDX body and not its imports or component tags. */
