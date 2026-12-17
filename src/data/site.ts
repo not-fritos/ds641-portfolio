@@ -42,19 +42,19 @@ const tagline = 'Post-mortems, decision records and technical notes on a twelve-
 
 export const SITE: SiteConfig = {
   lang: 'en',
-  name: 'your name',
-  fullName: 'Your Name',
-  role: 'software engineer · systems',
+  name: 'ryan',
+  fullName: 'Ryan Lay',
+  role: 'learning scientist · computer scientist',
   jobTitle: 'Software Engineer',
-  company: 'Acme Systems',
+  company: 'UW-Madison',
   tagline,
-  description: `Personal website of Your Name, software engineer. ${tagline}`,
-  email: 'hello@example.com',
-  githubUsers: [],
+  description: `Personal website of Ryan Lay, learning scientist. ${tagline}`,
+  email: 'rlay2@wisc.edu',
+  githubUsers: ['not-fritos'],
   sampleCommits: true,
   socials: [
-    { label: 'github', value: 'your-handle', url: 'https://github.com/your-handle' },
-    { label: 'linkedin', value: 'in/your-handle', url: 'https://linkedin.com/in/your-handle' }
+    { label: 'github', value: 'not-fritos', url: 'https://github.com/not-fritos' },
+    { label: 'linkedin', value: 'in/rlay', url: 'https://linkedin.com/in/rlay' }
   ],
   nav: [
     { label: 'about', href: '/about' },

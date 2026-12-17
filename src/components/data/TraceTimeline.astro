@@ -12,7 +12,7 @@ const { years } = Astro.props;
 
 const rows = TRACE.flatMap((group) =>
   group.roles.map((role) => ({
-    name: `${group.name} — ${role.name}`,
+    name: role.role ? `${group.name} — ${role.role}` : group.name,
     study: group.kind === 'study',
     start: role.start,
     end: role.end

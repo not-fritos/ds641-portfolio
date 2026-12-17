@@ -13,13 +13,13 @@ export interface AboutConfig {
 
 export const ABOUT: AboutConfig = {
   homeStatement:
-    'I am a software engineer building distributed systems and developer tooling. Before this I worked on cloud infrastructure at Northstar Labs and studied computer science.',
+    'Ryan Lay is learning scientist with a background in computer science. He has experience as an engineer, working in under-served communities, working with non-career-bound engineering students, and interest-driven learning pedagogies. He is interested in modeling empathetic and creative approaches to empower learners to systematically improve their community and to dismantle algorithmic agnotology, the exploitation of technical complexity to obscure accountability.',
   description: 'About Your Name: current work, background, links, and colophon.',
-  now: 'I currently work on backend and infrastructure systems at Acme Systems, focusing on reliability, latency, and predictable operations.',
+  now: 'I am currently in a research M.S. in Curriculum and Instruction at University of Wisconsin-Madison',
   before: [
-    'I studied Computer Science at State University, focusing on operating systems, networking, and fault-tolerant storage.',
-    'Earlier in my career at Northstar Labs, I built internal deployment pipelines, observability tooling, and batch processing services.'
+    'I studied Computer Science and Engineering at University of California, San Diego, focusing on web development, computer science education, and student leadership',
+    'I tackled interdisciplinary technical work as a software engineer, designer, and curriculum developer on projects from extended reality to programmable lanterns; led educational programs from workshops to hackathons; and worked with students from the housing-challenged to high school start-up founders.'
   ],
   colophon:
-    'Designed in the spirit of Wim Crouwel and Dutch structuralism, where a visible twelve-column grid decides every position and size. Set in Archivo and Martian Mono.'
+    'This portfolio site uses an Astro template, detailed under docs.'
 };

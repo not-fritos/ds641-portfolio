@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  caption?: string;
+  aspect?: string;
+}
+
+const { src, title, caption, aspect = '4 / 3' } = Astro.props;
+---
+
+<figure class="ag-figure">
+  <iframe
+    class="ag-figure__embed"
+    src={src}
+    title={title}
+    loading="lazy"
+    style={`aspect-ratio: ${aspect};`}
+    allowfullscreen></iframe>
+  <figcaption class="ag-figure__caption">{caption ?? '\u00a0'}</figcaption>
+</figure>

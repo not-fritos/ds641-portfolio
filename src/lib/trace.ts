@@ -1,14 +1,19 @@
 import type { Month, TraceGroup } from '@data/trace';
 import { MONTHS } from '@lib/dates';
 
-/** Earliest role start: roles are listed most recent first. */
+/** Earliest role start across the group. */
 export function groupStart(group: TraceGroup): Month {
-  return group.roles[group.roles.length - 1].start;
+  return group.roles.reduce((min, role) => (role.start < min ? role.start : min), group.roles[0].start);
 }
 
-/** Latest role end, or undefined while the most recent role is current. */
+/** Latest role end across the group, or undefined when any role is current. */
 export function groupEnd(group: TraceGroup): Month | undefined {
-  return group.roles[0].end;
+  let latest: Month | undefined;
+  for (const role of group.roles) {
+    if (!role.end) return undefined;
+    if (!latest || role.end > latest) latest = role.end;
+  }
+  return latest;
 }
 
 /** The build month (UTC, like every other date on the site), zero-padded like the data. */

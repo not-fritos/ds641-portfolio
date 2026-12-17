@@ -42,17 +42,16 @@
 .ag-section__action { grid-column: 10 / 13; padding-left: var(--inset); }
 .ag-section__grid { grid-column: var(--col-full); display: grid; grid-template-columns: var(--grid-cols); }
 .ag-section__foot { grid-column: var(--col-content); margin-top: var(--gap-block); padding-left: var(--inset); }
-/* The content column is a subgrid of the page's eight content columns. Children run line to line unless
-   they are prose, which stops at --col-prose, so every rule inside (code, tables, the timeline) ends on a column line. */
+/* The content column is a subgrid of the page's eight content columns. Children run line to line by default and
+   .ag-prose spans the full content width; text blocks inside it stop at --col-prose so rules and figures can reach the rightmost column. */
 .ag-section__body, .ag-posthead__body, .ag-trace__body { grid-column: var(--col-content); display: grid; grid-template-columns: subgrid; row-gap: var(--gap-block); align-content: start; min-width: 0; }
 :is(.ag-section__body, .ag-posthead__body, .ag-trace__body) > * { grid-column: var(--col-full); min-width: 0; }
-:is(.ag-section__body, .ag-posthead__body, .ag-trace__body) > .ag-prose { grid-column: var(--col-prose); }
+:is(.ag-section__body, .ag-posthead__body, .ag-trace__body) > .ag-prose { grid-column: var(--col-full); }
 @media (max-width: 760px) {
   .ag-section__label, .ag-section__body, .ag-section__action, .ag-section__foot { grid-column: var(--col-full); }
   .ag-section__body { margin-top: var(--gap-block); }
   .ag-section__action { margin-top: var(--gap-rule); }
   .ag-section__aside { display: none; }
-  :is(.ag-section__body, .ag-posthead__body, .ag-trace__body) > .ag-prose { grid-column: var(--col-full); }
 }
 /* Key-value rows: eight-column rows for the elsewhere links. Rows close with a hairline. */
 .ag-linkrow { display: grid; grid-template-columns: var(--grid-cols-content); align-items: center; min-height: var(--row-h); border-bottom: var(--rule-row); font: var(--type-mono); font-stretch: var(--wdth-mono); color: var(--fg-1); transition: background var(--dur) var(--ease); }
@@ -135,9 +134,10 @@
 .ag-facts__k { font: var(--type-mono); font-stretch: var(--wdth-mono); color: var(--fg-3); }
 .ag-facts__v { display: flex; gap: var(--gap-inline); align-items: center; font: var(--type-mono); font-stretch: var(--wdth-mono); color: var(--fg-1); }
 @media (max-width: 600px) { .ag-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Prose: a subgrid of the prose columns. Text blocks are inset; rules (hr, tables, quotes, code, the timeline) run line to line. */
+/* Prose: a subgrid of the content columns. Text blocks stop at the prose measure; rules, code, tables, timelines, and figures run line to line. */
 .ag-prose { display: grid; grid-template-columns: subgrid; row-gap: var(--gap-block); font: var(--type-body); }
-.ag-prose > * { grid-column: var(--col-full); min-width: 0; }
+.ag-prose > * { grid-column: var(--col-prose); min-width: 0; }
+.ag-prose > :is(hr, table, blockquote, .ag-timeline, .ag-codeblock, .ag-figure) { grid-column: var(--col-full); }
 .ag-prose > :is(p, h3, h4) { padding: 0 var(--inset); text-wrap: pretty; }
 .ag-prose > :is(ul, ol) { display: grid; row-gap: var(--gap-rule); padding: 0 var(--inset) 0 var(--gap-block); text-wrap: pretty; }
 .ag-prose h3 { margin-top: var(--gap-row); font: var(--type-title-s); text-wrap: balance; }
@@ -151,6 +151,11 @@
 .ag-prose :is(th, td) { padding: var(--gap-rule) var(--inset); border-bottom: var(--rule-row); text-align: left; vertical-align: top; }
 .ag-prose th { font-weight: var(--fw-mono-strong); }
 .ag-prose td { color: var(--fg-2); }
+/* Figures: an image or embed scales to the width of its column, with a caption row below it. */
+.ag-figure { display: grid; gap: var(--gap-rule); margin: 0; min-width: 0; }
+.ag-figure__img { display: block; max-width: 100%; height: auto; }
+.ag-figure__embed { display: block; width: 100%; border: 0; }
+.ag-figure__caption { padding: 0 var(--inset); font: var(--type-micro); font-stretch: var(--wdth-mono); color: var(--fg-3); text-wrap: pretty; }
 /* Timeline: nodes hang on the column line between the time and the event, so the grid is the spine. */
 .ag-timeline { display: grid; grid-template-columns: subgrid; padding: 0; list-style: none; }
 .ag-timeline__item { grid-column: var(--col-full); display: grid; grid-template-columns: subgrid; }

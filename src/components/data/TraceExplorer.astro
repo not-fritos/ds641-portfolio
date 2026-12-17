@@ -35,18 +35,18 @@ const docs = await getDocs();
       { tree: 'at', name: group.name, place: group.place, start, end, group: true },
       ...roles.map((role, i) => ({
         tree: i === roles.length - 1 ? '   └─' : '   ├─',
-        name: role.name,
+        name: role.role ?? group.name,
         start: role.start,
         end: role.end
       }))
     ];
     const groupDocs = docs.filter((doc) => doc.data.trace === group.id);
-    const facts = {
+    const facts: Record<string, string> = {
       place: group.place,
       when: `${formatMonth(start)} – ${end ? formatMonth(end) : 'now'}`,
-      kind: group.kind,
-      systems: group.systems
+      kind: group.kind
     };
+    if (group.systems) facts.systems = group.systems;
 
     return (
       <details class="ag-trace__group" name="trace">
@@ -68,7 +68,7 @@ const docs = await getDocs();
         <div class="ag-trace__detail">
           <div class="ag-trace__body">
             <FactGrid facts={facts} />
-            <p class="ag-trace__context">{group.context}</p>
+            {group.context && <p class="ag-trace__context">{group.context}</p>}
             {groupDocs.length > 0 && (
               <div class="ag-trace__docs">
                 <span class="ag-label">docs from here</span>
