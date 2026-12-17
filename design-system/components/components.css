@@ -52,6 +52,7 @@
   .ag-section__body { margin-top: var(--gap-block); }
   .ag-section__action { margin-top: var(--gap-rule); }
   .ag-section__aside { display: none; }
+  .ag-prose > :is(p, h3, h4, ul, ol) { grid-column: 1 / 10; }
 }
 /* Key-value rows: eight-column rows for the elsewhere links. Rows close with a hairline. */
 .ag-linkrow { display: grid; grid-template-columns: var(--grid-cols-content); align-items: center; min-height: var(--row-h); border-bottom: var(--rule-row); font: var(--type-mono); font-stretch: var(--wdth-mono); color: var(--fg-1); transition: background var(--dur) var(--ease); }
@@ -135,7 +136,7 @@
 .ag-facts__v { display: flex; gap: var(--gap-inline); align-items: center; font: var(--type-mono); font-stretch: var(--wdth-mono); color: var(--fg-1); }
 @media (max-width: 600px) { .ag-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Prose: a subgrid of the content columns. Text blocks stop at the prose measure; rules, code, tables, timelines, and figures run line to line. */
-.ag-prose { display: grid; grid-template-columns: subgrid; row-gap: var(--gap-block); font: var(--type-body); }
+.ag-prose { display: grid; grid-template-columns: subgrid; row-gap: var(--gap-block); font: var(--type-body); text-align: justify; }
 .ag-prose > * { grid-column: var(--col-prose); min-width: 0; }
 .ag-prose > :is(hr, table, blockquote, .ag-timeline, .ag-codeblock, .ag-figure) { grid-column: var(--col-full); }
 .ag-prose > :is(p, h3, h4) { padding: 0 var(--inset); text-wrap: pretty; }
